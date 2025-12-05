@@ -1,0 +1,80 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. prog_calc_imc.
+
+       ENVIRONMENT DIVISION.
+       CONFIGURATION SECTION.
+       SPECIAL-NAMES.
+           DECIMAL-POINT IS COMMA.
+
+       DATA DIVISION.
+       WORKING-STORAGE SECTION.
+       77 WS-PESO          PIC 9(004)V99 VALUE ZEROS.
+       77 WS-ALTURA        PIC 9(003)V99 VALUE ZEROS.
+       77 WS-IMC           PIC 9(004)V99 VALUE ZEROS.
+       77 WS-CLASSIF       PIC X(40) VALUE SPACES.
+
+       SCREEN SECTION.
+       01 SCREEN-CLEAR.
+           05 BLANK SCREEN.
+
+       01 SCREEN-MAIN.
+           05 FOREGROUND-COLOR 2 BACKGROUND-COLOR 6.
+           05 LINE 02 COLUMN 20 VALUE "CALCULADORA DE IMC".
+
+      *---- CAMPO PESO:
+           05 LINE 04 COLUMN 02 VALUE "Peso: ".
+           05 CAMPO-PESO LINE 04 COLUMN 20 PIC 999,99 USING WS-PESO
+               AUTO.
+
+      *---- CAMPO ALTURA:
+           05 LINE 06 COLUMN 02 VALUE "Altura: ".
+           05 CAMPO-ALTURA LINE 06 COLUMN 20  PIC 9,99 USING WS-ALTURA
+               AUTO.
+
+      *---- RESULTADO IMC:
+           05 LINE 08 COL 02 VALUE "IMC = ".
+           05 CAMPO-IMC LINE 08 COL 20 PIC 99,99 FROM WS-IMC.
+
+      *---- CLASSIFICAÇÃO IMC:
+           05 LINE 10 COL 02 VALUE "Classificação: ".
+           05 CAMPO-CLASSIF LINE 10 COL 20 PIC X(40) USING WS-CLASSIF.
+
+       PROCEDURE DIVISION.
+       PROC-MAIN.
+           DISPLAY SCREEN-CLEAR.
+
+           INITIALIZE WS-PESO, WS-ALTURA, WS-IMC.
+
+           DISPLAY SCREEN-MAIN.
+           ACCEPT CAMPO-PESO.
+           ACCEPT CAMPO-ALTURA.
+
+           PERFORM PROC-CALCULAR-IMC.
+           PERFORM CLASSIFICAR-IMC.
+
+           DISPLAY SCREEN-MAIN.
+           ACCEPT SCREEN-MAIN.
+
+           EXIT PROGRAM.
+
+       PROC-CALCULAR-IMC.
+           COMPUTE WS-IMC = WS-PESO / (WS-ALTURA * WS-ALTURA).
+
+       CLASSIFICAR-IMC.
+           INITIALIZE WS-CLASSIF.
+
+           IF WS-IMC IS LESS THAN 18,5 THEN
+               MOVE "Abaixo do peso" TO WS-CLASSIF
+           ELSE IF WS-IMC >= 18,5 AND WS-IMC < 25,00 THEN
+               MOVE "Normal" TO WS-CLASSIF
+           ELSE IF WS-IMC >= 25,00 AND WS-IMC < 30,00
+               MOVE "Sobrepeso" TO WS-CLASSIF
+           ELSE IF WS-IMC >= 30,00 AND WS-IMC < 35,00 THEN
+               MOVE "Obesidade Grau I" TO WS-CLASSIF
+           ELSE IF WS-IMC >= 35,00 AND WS-IMC < 40,00 THEN
+               MOVE "Obesidade Grau II" TO WS-CLASSIF
+           ELSE IF WS-IMC >= 40,00 THEN
+               MOVE "Obesidade Grau III" TO WS-CLASSIF
+           END-IF.
+
+       END PROGRAM prog_calc_imc.

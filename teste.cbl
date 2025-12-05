@@ -1,0 +1,23 @@
+       IDENTIFICATION DIVISION.
+       PROGRAM-ID. teste.
+
+       DATA DIVISION.
+
+       WORKING-STORAGE SECTION.
+           77 DIVIDENDO    PIC 9(003)          VALUE 100.
+           77 DIVISOR      PIC 9(003)          VALUE 24.
+           77 QUOCIENTE    PIC 9(003).
+           77 RESTO        PIC 9(002)V99.
+
+       PROCEDURE DIVISION.
+
+
+           DIVIDE DIVIDENDO BY DIVISOR GIVING QUOCIENTE REMAINDER RESTO.
+
+           DISPLAY DIVIDENDO " / " DIVISOR " = " QUOCIENTE.
+           DISPLAY "RESTO = " RESTO.
+
+
+           STOP RUN.
+
+       END PROGRAM teste.
